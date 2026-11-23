@@ -95,15 +95,20 @@ sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
 # Login interactivo (guarda sesión en data_instagram/)
 python login_instagram.py
 
-# Scraper (ver --help para opciones de fecha/fuentes)
-python app.py <profile_url> [--date-from YYYY-MM-DD] [--until YYYY-MM-DD]
+# Scraper (la fecha límite es obligatoria: --until o --date-from)
+python app.py <profile_url> --until DDMMAA
+python app.py <profile_url> --date-from YYYY-MM-DD [--date-to YYYY-MM-DD]
 
 # Web viewer
 python web.py
 
-# Scheduler periódico (config en data_instagram/scheduler.json)
+# Scheduler periódico (config en data_instagram/scheduler_config.json)
 python scheduler.py
 ```
+
+`--until` usa formato compacto `DDMMAA` (ej. `010325`); `--date-from` acepta ISO
+`YYYY-MM-DD`. Debes indicar al menos uno de los dos o el scraper termina con error.
+`--date-to` (ISO) es opcional y por defecto es hoy.
 
 ## Configuración
 
@@ -116,7 +121,7 @@ Variables de entorno reales (definidas en `app.py`):
 | `SCRAPER_HEADLESS` | off | `1` ejecuta el browser invisible (scheduler/CI) |
 | `SCRAPER_RUN_CONTEXT` | — | `scheduler` marca una ejecución desde scheduler |
 
-Los artefactos runtime (`data_instagram/`): SQLite registry, estado por fuente, posts descargados, análisis OCR, sesión de login y config del scheduler. Todo el directorio está en `.gitignore`.
+Los artefactos runtime (`data_instagram/`): SQLite registry, estado por fuente, posts descargados, análisis OCR, sesión de login y config del scheduler (`scheduler_config.json`). Todo el directorio está en `.gitignore`.
 
 ## Tests / CI
 
